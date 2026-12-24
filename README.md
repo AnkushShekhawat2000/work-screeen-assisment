@@ -118,7 +118,7 @@ npm run build
 
 ## 8. Live Demo and Repository
 
-- **Live Demo:** Deployment link is not available yet in the repository.
+- **Live Demo:** [https://tourmaline-wisp-c31c7f.netlify.app/](https://tourmaline-wisp-c31c7f.netlify.app/)
 - **GitHub Repository:** [https://github.com/AnkushShekhawat2000/work-screeen-assisment](https://github.com/AnkushShekhawat2000/work-screeen-assisment)
 
 ## 9. AI Tools Usage
