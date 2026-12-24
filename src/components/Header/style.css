@@ -8,6 +8,7 @@
 
   background: #ffffff;
   border-bottom: 1px solid #e5e7eb;
+  position: relative;
 }
 
 .header-left {
@@ -26,7 +27,125 @@
   color: #94a3b8;
 }
 
+.header-title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 13px;
+  font-weight: 600;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+.header-title span {
+  font-weight: 500;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.team-select,
+.header-icon-button {
+  height: 34px;
+  border: 1px solid #e5e7eb;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.team-select {
+  padding: 0 28px 0 10px;
+  cursor: pointer;
+  outline: none;
+}
+
+.header-icon-button {
+  width: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.header-icon-button:hover,
+.team-select:hover {
+  border-color: #aeb7c6;
+  color: #111827;
+}
+
 .workspace-label {
   font-size: 12px;
   color: #64748b;
+}
+
+@media (max-width: 900px) {
+  .header {
+    height: 58px;
+    padding: 0 16px;
+  }
+
+  .header-title {
+    display: none;
+  }
+
+  .header-left {
+    min-width: 0;
+  }
+
+  .header-left h2 {
+    max-width: 220px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 600px) {
+  .header {
+    height: 54px;
+    padding: 0 12px;
+  }
+
+  .header-left {
+    gap: 8px;
+  }
+
+  .header-left h2 {
+    max-width: 150px;
+    font-size: 14px;
+  }
+
+  .header-date {
+    font-size: 10px;
+  }
+
+  .header-right {
+    gap: 6px;
+  }
+
+  .team-select {
+    max-width: 92px;
+    height: 32px;
+    padding: 0 6px;
+  }
+
+  .header-icon-button {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (max-width: 380px) {
+  .header-left h2 {
+    max-width: 115px;
+  }
+
+  .header-date {
+    display: none;
+  }
 }

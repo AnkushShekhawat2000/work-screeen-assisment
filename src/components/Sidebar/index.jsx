@@ -1,4 +1,6 @@
 import "./style.css";
+import workData from "../../data/work-items.json";
+import { getGroup } from "../../utils/workDashboard";
 
 const navigationItems = [ 
    "All work",
@@ -15,7 +17,43 @@ const clients = [
   "Halo Jewellers",
 ];
 
-function Sidebar({ activeItem, onNavigate }) {
+function Sidebar({ activeItem, onNavigate, items: suppliedItems, today }) {
+  const items = Array.isArray(suppliedItems)
+    ? suppliedItems
+    : Array.isArray(workData.items)
+      ? workData.items
+      : [];
+  const currentToday = today || workData.today;
+
+  const getNavigationItems = (navigation) =>
+    items.filter((item) => {
+      if (navigation === "All work") return true;
+      const type = String(item.type || "").toLowerCase();
+      if (navigation === "Shoots") return type.includes("shoot");
+      if (navigation === "Deliveries") return type.includes("delivery");
+      return (
+        type.includes("thumbnail") ||
+        type.includes("caption") ||
+        type.includes("copy") ||
+        type.includes("storyboard") ||
+        type.includes("script") ||
+        type.includes("edit") ||
+        type.includes("cut") ||
+        type.includes("colour") ||
+        type.includes("color") ||
+        type.includes("sound")
+      );
+    });
+
+  const getStatusCounts = (scopedItems) => ({
+    late: scopedItems.filter(
+      (item) =>
+        item.status !== "done" &&
+        getGroup(item, currentToday) === "overdue"
+    ).length,
+    blocked: scopedItems.filter((item) => item.status === "blocked").length,
+  });
+
   return (
     <aside className="sidebar">
 
@@ -31,19 +69,29 @@ function Sidebar({ activeItem, onNavigate }) {
           </p>
 
           <nav className="sidebar-nav">
-            {navigationItems.map((item) => (
-              <button
-                key={item}
-                 className={`nav-item ${
-                  activeItem === item ? "active" : ""
-                }`}
-                onClick={() => onNavigate(item.label)}
-              >               
-                <span className="nav-count">
-                  {item}
-                </span>
-              </button>
-            ))}
+            {navigationItems.map((item) => {
+              const scopedItems = getNavigationItems(item);
+              const counts = getStatusCounts(scopedItems);
+              const totalCount = scopedItems.length;
+              return (
+                <button
+                  key={item}
+                  className={`nav-item ${
+                    activeItem === item ? "active" : ""
+                  }`}
+                  onClick={() => onNavigate(item)}
+                  title={`${counts.late} overdue, ${counts.blocked} blocked`}
+                >
+                  <span>{item}</span>
+                  <span className="nav-status-counts">
+                    <span className="nav-late-count" title={`${counts.late} overdue`}>
+                      {counts.late + counts.blocked} !
+                    </span>
+                    <span className="nav-total-count">{totalCount}</span>
+                  </span>
+                </button>
+              );
+            })}
           </nav>
         </div>
 
@@ -54,15 +102,31 @@ function Sidebar({ activeItem, onNavigate }) {
 
           <nav className="sidebar-nav">
             {clients.map((client) => (
-              <button
-                key={client}
-                className={`nav-item ${
-                  activeItem === client ? "active" : ""
-                }`}
-                onClick={() => onNavigate(client)}
-              >
-                <span>{client}</span>
-              </button>
+              (() => {
+                const clientItems = items.filter(
+                  (item) => item.client === client
+                );
+                const counts = getStatusCounts(clientItems);
+
+                return (
+                  <button
+                    key={client}
+                    className={`nav-item ${
+                      activeItem === client ? "active" : ""
+                    }`}
+                    onClick={() => onNavigate(client)}
+                    title={`${counts.late} overdue, ${counts.blocked} blocked`}
+                  >
+                    <span>{client}</span>
+                    <span className="nav-status-counts">
+                      <span className="nav-late-count" title={`${counts.late} overdue`}>
+                         {counts.late + counts.blocked} !
+                      </span>
+                      <span className="nav-total-count">{clientItems.length}</span>
+                    </span>
+                  </button>
+                );
+              })()
             ))}
           </nav>
         </div>

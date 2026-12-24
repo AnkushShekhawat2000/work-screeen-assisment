@@ -1,7 +1,16 @@
+
+.app {
+  min-height: 100vh;
+  background: #f5f2e8;
+}
+
 * {
-  margin: 0;
-  padding: 0;
   box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
 }
 
 
@@ -9,6 +18,31 @@
   display: flex;
   min-height: 100vh;
   background: #f6f7f9;
+}
+
+.app-layout.dark-theme {
+  background: #111827;
+  color: #f3f4f6;
+}
+
+.dark-theme .sidebar,
+.dark-theme .header {
+  background: #1f2937;
+  border-color: #374151;
+  color: #f3f4f6;
+}
+
+.dark-theme .header-title,
+.dark-theme .header-date,
+.dark-theme .team-select,
+.dark-theme .header-icon-button {
+  color: #cbd5e1;
+}
+
+.dark-theme .team-select,
+.dark-theme .header-icon-button {
+  background: #273449;
+  border-color: #374151;
 }
 
 .workspace {
@@ -50,4 +84,33 @@
 
   color: #94a3b8;
   font-size: 14px;
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    width: 210px;
+    min-width: 210px;
+  }
+
+  .main-content {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 600px) {
+  .app-layout {
+    display: block;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .workspace {
+    min-height: calc(100vh - 55px);
+  }
+
+  .main-content {
+    padding: 12px;
+  }
 }
